@@ -37,6 +37,7 @@ module.exports = async (req, res, next) => {
     if (!token || !/^[a-f0-9]{64}$/.test(token)) {
 
         return res.status(401).json({
+            codigo: "LOGIN_NECESSARIO",
             mensagem: "Entre com RA e senha para confirmar."
         });
 
@@ -79,7 +80,8 @@ module.exports = async (req, res, next) => {
         if (!rows.length) {
 
             return res.status(401).json({
-                mensagem: "Sessão do aluno expirada."
+                codigo: "LOGIN_NECESSARIO",
+                mensagem: "Sessão do aluno expirada. Entre com RA e senha."
             });
 
         }

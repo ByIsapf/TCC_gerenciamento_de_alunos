@@ -24,7 +24,7 @@ const limitarLogin = require("../middleware/limitarLogin");
 
 router.post(
     "/login",
-    limitarLogin("admin"),
+    limitarLogin("admin", "email"),
     auth.login
 );
 

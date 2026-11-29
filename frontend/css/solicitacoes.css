@@ -1,0 +1,217 @@
+
+/* =========================================
+   SISTEMA G.E.A
+   ESTILOS DA PÁGINA DE SOLICITAÇÕES
+   ========================================= */
+
+
+/* PAINÉIS */
+
+.solic-panel {
+    position: relative;
+    max-width: 950px;
+    margin-top: 24px;
+    padding: 28px;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 10px 25px rgba(29, 55, 76, 0.08);
+}
+
+.solic-panel[hidden] {
+    display: none;
+}
+
+.solic-heading {
+    margin-bottom: 18px;
+}
+
+.solic-heading > span {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #617b90;
+}
+
+.solic-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 23px;
+    color: #20384d;
+}
+
+.solic-heading p {
+    color: #63788a;
+    line-height: 1.55;
+}
+
+.solic-contador {
+    min-width: 28px;
+    padding: 2px 9px;
+    border-radius: 14px;
+    background: #eef3f7;
+    color: #294b65;
+    font-size: 15px;
+    text-align: center;
+}
+
+
+/* MENSAGEM DE STATUS */
+
+.solic-status {
+    min-height: 22px;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    color: #294b65;
+    font-weight: 600;
+}
+
+.solic-vazio {
+    padding: 22px;
+    border: 1px dashed #cad8e4;
+    border-radius: 12px;
+    background: #f7f9fb;
+    color: #63788a;
+    text-align: center;
+}
+
+.solic-vazio[hidden] {
+    display: none;
+}
+
+
+/* LISTA E CARTÕES */
+
+.solic-lista {
+    display: grid;
+    gap: 12px;
+}
+
+.solic-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 18px;
+    border: 1px solid #dce7ef;
+    border-left: 4px solid #6689a2;
+    border-radius: 12px;
+    background: #f7f9fb;
+}
+
+.solic-card.atrasado {
+    border-left-color: #c98a1b;
+    background: #fffaf0;
+}
+
+.solic-info {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.solic-info strong {
+    font-size: 17px;
+    color: #20384d;
+    overflow-wrap: anywhere;
+}
+
+.solic-info span {
+    font-size: 13px;
+    color: #63788a;
+}
+
+.solic-info .solic-etiqueta {
+    width: fit-content;
+    margin-top: 4px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: #fdecc8;
+    color: #7a4f00;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* BOTÕES */
+
+.solic-acoes {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+}
+
+.solic-acoes button {
+    min-height: 42px;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.solic-acoes .btn-autorizar {
+    border: 1px solid #294b65;
+    background: #294b65;
+    color: #fff;
+}
+
+.solic-acoes .btn-autorizar:hover {
+    background: #1d374c;
+}
+
+.solic-acoes .btn-recusar {
+    border: 1px solid #c9d6e0;
+    background: #fff;
+    color: #294b65;
+}
+
+.solic-acoes .btn-recusar:hover {
+    background: #f1f5f8;
+}
+
+.solic-acoes button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* LINK VOLTAR */
+
+.solic-voltar {
+    display: inline-block;
+    margin-top: 22px;
+    color: #294b65;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.solic-voltar:hover {
+    text-decoration: underline;
+}
+
+
+/* CELULARES E TELAS MENORES */
+
+@media (max-width: 700px) {
+
+    .solic-panel {
+        margin-top: 18px;
+        padding: 22px 18px;
+    }
+
+    .solic-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .solic-acoes button {
+        flex: 1;
+    }
+
+}

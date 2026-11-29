@@ -66,6 +66,10 @@
                         Turmas
                     </a>
 
+                    <a href="solicitacoes.html">
+                        Solicitações
+                    </a>
+
                     <a
                         href="configuracoes.html"
                         class="active"
@@ -118,8 +122,8 @@
                     <h1>Configurações</h1>
 
                     <p>
-                        Gerencie os horários e o registro
-                        de entrada dos alunos.
+                        Defina o horário de entrada e a partir
+                        de quando conta atraso.
                     </p>
 
                 </div>
@@ -137,381 +141,6 @@
 
             </header>
 
-
-            <!-- =================================
-                 REGISTRO DE ENTRADA
-                 ================================= -->
-
-            <section
-                class="config-panel"
-                aria-labelledby="registro-title"
-            >
-
-                <div class="section-heading">
-
-                    <span>
-                        CONTROLE DE ENTRADA
-                    </span>
-
-                    <h2 id="registro-title">
-                        Registro de entrada
-                    </h2>
-
-                    <p>
-                        Identifique o aluno pelo RA
-                        e libere um QR Code exclusivo
-                        para ele.
-                    </p>
-
-                </div>
-
-
-                <!-- LINK PARA REGISTRAR ENTRADA -->
-
-                <a
-                    href="registrar-entrada.html"
-                    class="config-register-link"
-                >
-
-                    <strong>
-                        ▣ Registrar entrada
-                    </strong>
-
-                    <span aria-hidden="true">
-                        →
-                    </span>
-
-                </a>
-
-            </section>
-
-
-            <!-- =================================
-                 CADASTRO DE NOVOS ALUNOS
-                 ================================= -->
-
-            <section
-                class="alunos-section cadastro-aluno config-panel gea-form-card"
-            >
-
-                <div class="section-heading">
-
-                    <h2>
-                        Cadastrar novo aluno
-                    </h2>
-
-                    <p>
-                        Cadastre o aluno para acessar
-                        o sistema de presença.
-                    </p>
-
-                </div>
-
-
-                <!-- FORMULÁRIO DE CADASTRO -->
-
-                <form
-                    id="formCadastroAluno"
-                    class="form-linha gea-fields"
-                >
-
-
-                    <!-- NOME COMPLETO -->
-
-                    <div class="gea-field">
-
-                        <label for="cadNome">
-                            Nome completo
-                        </label>
-
-                        <input
-                            id="cadNome"
-                            autocomplete="name"
-                            minlength="2"
-                            maxlength="100"
-                            placeholder="Ex.: Maria Oliveira"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- REGISTRO DO ALUNO -->
-
-                    <div class="gea-field">
-
-                        <label for="cadRa">
-                            RA
-                        </label>
-
-                        <input
-                            id="cadRa"
-                            inputmode="numeric"
-                            maxlength="20"
-                            pattern="[0-9]{4,20}"
-                            placeholder="Somente números"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- SENHA INICIAL -->
-
-                    <div class="gea-field">
-
-                        <label for="cadSenha">
-                            Senha inicial
-                        </label>
-
-                        <input
-                            id="cadSenha"
-                            type="password"
-                            autocomplete="new-password"
-                            minlength="8"
-                            maxlength="72"
-                            placeholder="Mínimo de 8 caracteres"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- SELECIONAR TURMA -->
-
-                    <div class="gea-field">
-
-                        <label for="cadTurma">
-                            Turma (opcional)
-                        </label>
-
-                        <select id="cadTurma">
-
-                            <option value="">
-                                Sem turma
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-                    <!-- BOTÃO CADASTRAR -->
-
-                    <button
-                        id="btnCadastrarAluno"
-                        type="submit"
-                    >
-                        Cadastrar aluno
-                    </button>
-
-                </form>
-
-
-                <!-- MENSAGEM DO CADASTRO -->
-
-                <p
-                    id="mensagemCadastroAluno"
-                    role="status"
-                    aria-live="polite"
-                ></p>
-
-            </section>
-
-
-            <!-- =================================
-                 VINCULAR ALUNO A UMA TURMA
-                 ================================= -->
-
-            <section
-                class="alunos-section config-panel gea-form-card"
-            >
-
-                <div class="section-heading">
-
-                    <h2>
-                        Vincular aluno a uma turma
-                    </h2>
-
-                </div>
-
-
-                <!-- FORMULÁRIO DE VÍNCULO -->
-
-                <form
-                    id="formVinculo"
-                    class="form-linha gea-fields"
-                >
-
-
-                    <!-- SELECIONAR ALUNO -->
-
-                    <div class="gea-field">
-
-                        <label for="alunoVinculo">
-                            Aluno
-                        </label>
-
-                        <select
-                            id="alunoVinculo"
-                            required
-                        ></select>
-
-                    </div>
-
-
-                    <!-- SELECIONAR TURMA -->
-
-                    <div class="gea-field">
-
-                        <label for="turmaVinculo">
-                            Turma
-                        </label>
-
-                        <select id="turmaVinculo">
-
-                            <option value="">
-                                Sem turma
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-                    <!-- BOTÃO SALVAR VÍNCULO -->
-
-                    <button type="submit">
-                        Salvar vínculo
-                    </button>
-
-                </form>
-
-            </section>
-
-
-            <!-- =================================
-                 CADASTRO DE TURMAS
-                 ================================= -->
-
-            <section
-                class="turmas-section config-panel gea-form-card"
-            >
-
-                <div class="section-heading">
-
-                    <h2>
-                        Cadastrar turmas
-                    </h2>
-
-                </div>
-
-
-                <!-- FORMULÁRIO DE TURMAS -->
-
-                <form
-                    id="formTurma"
-                    class="form-linha gea-fields"
-                >
-
-
-                    <!-- NOME DA TURMA -->
-
-                    <div class="gea-field">
-
-                        <label for="nomeTurma">
-                            Nome da turma
-                        </label>
-
-                        <input
-                            id="nomeTurma"
-                            minlength="2"
-                            maxlength="100"
-                            placeholder="Ex.: 3º A"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- BOTÃO CADASTRAR TURMA -->
-
-                    <button type="submit">
-                        Cadastrar turma
-                    </button>
-
-                </form>
-
-            </section>
-
-
-            <!-- =================================
-                 GERENCIAMENTO DE TURMAS
-                 ================================= -->
-
-            <section
-                class="config-panel gea-manage-card"
-                aria-labelledby="gerenciar-title"
-            >
-
-                <div class="section-heading">
-
-                    <h2 id="gerenciar-title">
-                        Gerenciar turmas existentes
-                    </h2>
-
-                </div>
-
-
-                <!-- SELECIONAR TURMA -->
-
-                <div class="gea-field">
-
-                    <label for="turmaGerenciar">
-                        Selecionar turma
-                    </label>
-
-                    <select id="turmaGerenciar">
-
-                        <option value="">
-                            Selecione
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-                <!-- AÇÕES DA TURMA -->
-
-                <div class="acoes-turma">
-
-                    <button
-                        id="editarTurma"
-                        type="button"
-                    >
-                        Renomear turma
-                    </button>
-
-                    <button
-                        id="excluirTurma"
-                        type="button"
-                    >
-                        Excluir turma vazia
-                    </button>
-
-                </div>
-
-
-                <!-- MENSAGENS DO GERENCIAMENTO -->
-
-                <p
-                    id="mensagemTurmas"
-                    role="status"
-                    aria-live="polite"
-                ></p>
-
-            </section>
 
 
             <!-- =================================
@@ -597,6 +226,11 @@
                     </label>
 
 
+                    <!-- REGRA DO ATRASO (calculada) -->
+
+                    <p id="previa-atraso" class="previa-atraso" aria-live="polite"></p>
+
+
                     <!-- BOTÃO SALVAR -->
 
                     <button type="submit">
@@ -644,11 +278,7 @@
         defer
     ></script>
 
-    <script
-        src="../js/cadastros.js"
-        defer
-    ></script>
-
+    <script src="../js/notificacoes.js" defer></script>
 </body>
 
 </html>

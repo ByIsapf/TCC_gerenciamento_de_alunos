@@ -22,11 +22,14 @@
             <nav class="menu">
                 <a href="dashboard.html" class="active">Dashboard</a>
                 <a href="turmas.html">Turmas</a>
+                <a href="solicitacoes.html">Solicitações</a>
                 <a href="configuracoes.html">Configurações</a>
             </nav>
 
             <div class="button-exit">
                 <a href="../secretaria/login.html" class="exit-menu" onclick="event.preventDefault();fetch('/auth/logout',{method:'POST'}).finally(()=>location.href='../secretaria/login.html')">Sair</a>
+            </div>
+
             </div>
 
         </aside>
@@ -151,16 +154,24 @@
                     <a href="turmas.html" class="quick-link">
                         <div>
                             <strong>Gerenciar alunos</strong>
-                            <span>Consultar cadastros e informações.</span>
+                            <span>Cadastre alunos, gerencie turmas e consulte a frequência.</span>
                         </div>
                         <span class="arrow">→</span>
                     </a>
 
 
+                    <a href="solicitacoes.html" class="quick-link">
+                        <div>
+                            <strong>Solicitações</strong>
+                            <span>Autorize ou recuse a entrada dos alunos.</span>
+                        </div>
+                        <span class="arrow">→</span>
+                    </a>
+
                     <a href="configuracoes.html" class="quick-link">
                         <div>
                             <strong>Configurações</strong>
-                            <span>Liberar entrada, adicionar aluno e gerenciar horário</span>
+                            <span>Horário de entrada e limite de atraso.</span>
                         </div>
                         <span class="arrow">→</span>
                     </a>
@@ -176,5 +187,6 @@
     <script src="../js/dashboard.js"></script>
 
     <script src="../js/mobile-menu.js" defer></script>
+    <script src="../js/notificacoes.js" defer></script>
 </body>
 </html>

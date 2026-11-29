@@ -1,35 +1,50 @@
-require("dotenv").config({ path: "./backend/.env" });
+/* =========================================
+   SISTEMA G.E.A
+   CADASTRO DE ALUNO PELO TERMINAL (uso em testes)
+   Uso: node scripts/criarAluno.js RA "Nome do Aluno" senha [turma_id]
+   ========================================= */
+
+require("dotenv").config({
+    path: require("path").join(__dirname, "../.env")
+});
 
 const bcrypt = require("bcrypt");
-const db = require("./config/database");
+const db = require("../config/database");
 
-async function criarAluno() {
+(async () => {
 
-    try {
+    const [ra, nome, senha, turmaId] = process.argv.slice(2);
 
-        const senhaCriptografada =
-            await bcrypt.hash("123456", 10);
+    const turma = turmaId === undefined ? null : Number(turmaId);
 
-        await db.query(
-            `INSERT INTO alunos (ra, nome, senha)
-             VALUES (?, ?, ?)`,
-            ["87654321", "Erick", senhaCriptografada]
-        );
-
-        console.log("Aluno Erick criado com sucesso!");
-
-        process.exit(0);
-
-    } catch (erro) {
-
+    // Mesmas regras do cadastro feito pela secretaria (alunosAdminRoutes.js)
+    if (
+        !/^[0-9]{4,20}$/.test(ra || "") ||
+        !nome || nome.trim().length < 2 || nome.trim().length > 100 ||
+        !senha || senha.length < 8 || senha.length > 72 ||
+        (turma !== null && (!Number.isInteger(turma) || turma < 1))
+    ) {
         console.error(
-            "Erro ao criar aluno:",
-            erro
+            'Uso: node scripts/criarAluno.js RA "Nome do Aluno" senha [turma_id]\n' +
+            "RA: 4 a 20 números | senha: 8 a 72 caracteres"
         );
-
-        process.exit(1);
+        process.exitCode = 1;
+        return;
     }
 
-}
+    await db.query(
+        `INSERT INTO alunos (ra, nome, senha, turma_id)
+         VALUES (?, ?, ?, ?)`,
+        [ra, nome.trim(), await bcrypt.hash(senha, 12), turma]
+    );
 
-criarAluno();
+    console.log("Aluno cadastrado.");
+
+})()
+.catch(e => {
+    console.error(
+        e.code === "ER_DUP_ENTRY" ? "Esse RA já está cadastrado." : e
+    );
+    process.exitCode = 1;
+})
+.finally(() => db.end());

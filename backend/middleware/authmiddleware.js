@@ -3,7 +3,7 @@ const db=require("../config/database");
 module.exports=async function(req,res,next){
  const negar=(mensagem)=>{
    // Redireciona apenas navegação para páginas administrativas HTML.
-   if(req.method==="GET" && /^\/gestao\/(?:dashboard|registrar-entrada|leitor|turmas|faltas|configuracoes)\.html$/.test(req.path))
+   if(req.method==="GET" && /^\/gestao\/(?:dashboard|solicitacoes|turmas|faltas|configuracoes)\.html$/i.test(req.path))
      return res.redirect(303,"/secretaria/login.html");
    return res.status(401).json({mensagem});
  };

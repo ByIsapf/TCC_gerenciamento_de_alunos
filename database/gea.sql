@@ -66,7 +66,7 @@ CREATE TABLE IF NOT EXISTS frequencias (
 ALTER TABLE frequencias MODIFY COLUMN status ENUM('presente','atrasado','falta') NOT NULL DEFAULT 'presente';
 SET @add_justificativa := (SELECT IF(COUNT(*)=0,
  'ALTER TABLE frequencias ADD COLUMN justificativa VARCHAR(500) NULL',
- "SELECT ''justificativa já existe''")
+ 'SELECT ''justificativa já existe''')
  FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE()
  AND TABLE_NAME='frequencias' AND COLUMN_NAME='justificativa');
 PREPARE stmt FROM @add_justificativa; EXECUTE stmt; DEALLOCATE PREPARE stmt;
@@ -80,6 +80,26 @@ CREATE TABLE IF NOT EXISTS configuracoes_entrada (
 ) ENGINE=InnoDB;
 INSERT IGNORE INTO configuracoes_entrada (id,horario_entrada,tolerancia_minutos,horario_encerramento)
 VALUES (1,'07:00:00',30,'23:59:00');
+
+-- Solicitações de entrada (fluxo sem QR Code):
+-- o aluno solicita, a secretaria autoriza ou recusa. Uma solicitação por aluno por dia.
+-- Ao autorizar, a presença vai para "frequencias" (presente, ou atrasado conforme o horário da SOLICITAÇÃO).
+CREATE TABLE IF NOT EXISTS solicitacoes_entrada (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ aluno_id INT NOT NULL,
+ data DATE NOT NULL,
+ solicitado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ status ENUM('pendente','autorizada','negada') NOT NULL DEFAULT 'pendente',
+ respondido_em DATETIME NULL,
+ respondido_por INT NULL,
+ FOREIGN KEY (aluno_id) REFERENCES alunos(id) ON DELETE CASCADE,
+ FOREIGN KEY (respondido_por) REFERENCES administradores(id) ON DELETE SET NULL,
+ UNIQUE KEY uq_solicitacao_aluno_dia (aluno_id,data),
+ KEY idx_solicitacoes_data_status (data,status)
+) ENGINE=InnoDB;
+-- A tabela qr_tokens não é mais usada pelo sistema (pode ser removida: DROP TABLE qr_tokens;).
+-- Horário de atraso: atraso a partir de (horario_entrada + tolerancia_minutos).
+-- Para atraso a partir das 08:00:  UPDATE configuracoes_entrada SET horario_entrada='07:00:00', tolerancia_minutos=60 WHERE id=1;
 
 -- Checagem de registros duplicados, útil para bancos antigos:
 SELECT aluno_id, data, COUNT(*) AS quantidade

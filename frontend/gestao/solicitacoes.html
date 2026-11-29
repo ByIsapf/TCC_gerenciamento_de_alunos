@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>G.E.A | Registrar entrada</title>
+  <title>G.E.A | Solicitações</title>
   <link rel="stylesheet" href="../css/gestao.css">
-  <link rel="stylesheet" href="../css/registrar-entrada.css">
+  <link rel="stylesheet" href="../css/solicitacoes.css">
 </head>
+
 <body>
 
     <!-- =========================================
@@ -15,13 +17,11 @@
 
     <div class="dashboard">
 
-
         <!-- =====================================
              MENU LATERAL
              ===================================== -->
 
         <aside class="sidebar" id="gea-sidebar">
-
 
             <!-- LOGO DO SISTEMA -->
 
@@ -67,9 +67,14 @@
                     </a>
 
                     <a
-                        href="configuracoes.html"
+                        href="solicitacoes.html"
                         class="active"
+                        aria-current="page"
                     >
+                        Solicitações
+                    </a>
+
+                    <a href="configuracoes.html">
                         Configurações
                     </a>
 
@@ -101,7 +106,6 @@
 
         <main class="content">
 
-
             <!-- =================================
                  CABEÇALHO DA PÁGINA
                  ================================= -->
@@ -114,11 +118,11 @@
                         G.E.A / Secretaria
                     </span>
 
-                    <h1>Registrar entrada</h1>
+                    <h1>Solicitações de entrada</h1>
 
                     <p>
-                        Pesquise pelo RA e confirme a
-                        identidade antes de liberar o código.
+                        Confirme que o aluno está na escola
+                        antes de autorizar.
                     </p>
 
                 </div>
@@ -129,7 +133,6 @@
                 <div class="user-info">
 
                     <strong>Gestão</strong>
-
                     <small>P.C.L</small>
 
                 </div>
@@ -138,130 +141,76 @@
 
 
             <!-- =================================
-                 PAINEL DE REGISTRO DE ENTRADA
+                 SOLICITAÇÕES AGUARDANDO
                  ================================= -->
 
             <section
-                class="registro-panel"
-                aria-labelledby="registro-title"
+                class="solic-panel"
+                aria-labelledby="solic-title"
             >
 
-
-                <!-- CABEÇALHO DO REGISTRO -->
-
-                <div class="registro-heading">
+                <div class="solic-heading">
 
                     <span>
                         CONTROLE DE ENTRADA
                     </span>
 
-                    <h2 id="registro-title">
-                        Liberar QR Code do aluno
+                    <h2 id="solic-title">
+                        Aguardando autorização
+                        <b id="contador" class="solic-contador">0</b>
                     </h2>
 
-                    <p>
-                        Digite o RA para gerar um código
-                        individual válido por 60 segundos.
+                    <p id="regra-atraso">
+                        As novas solicitações aparecem aqui sozinhas.
                     </p>
 
                 </div>
 
-
-                <!-- =================================
-                     FORMULÁRIO DE BUSCA DO ALUNO
-                     ================================= -->
-
-                <form
-                    id="form"
-                    class="registro-form"
-                >
-
-
-                    <!-- REGISTRO DO ALUNO -->
-
-                    <label for="ra">
-                        RA do aluno
-                    </label>
-
-                    <input
-                        id="ra"
-                        name="ra"
-                        type="text"
-                        inputmode="numeric"
-                        placeholder="Digite o RA do aluno"
-                        required
-                        maxlength="20"
-                        autocomplete="off"
-                    >
-
-
-                    <!-- BOTÃO GERAR QR CODE -->
-
-                    <button type="submit">
-                        Buscar e liberar QR Code
-                    </button>
-
-                </form>
-
-
-                <!-- =================================
-                     MENSAGEM DE STATUS
-                     ================================= -->
-
                 <p
                     id="status"
+                    class="solic-status"
                     role="status"
                     aria-live="polite"
                 ></p>
 
+                <div id="lista-pendentes" class="solic-lista"></div>
 
-                <!-- =================================
-                     RESULTADO DA BUSCA
-                     ================================= -->
+                <p id="vazio" class="solic-vazio" hidden>
+                    Nenhum aluno aguardando no momento.
+                </p>
 
-                <section
-                    id="resultado"
-                    class="registro-resultado"
-                    hidden
-                >
+            </section>
 
 
-                    <!-- NOME DO ALUNO -->
+            <!-- =================================
+                 SOLICITAÇÕES RECUSADAS HOJE
+                 ================================= -->
 
-                    <h2 id="nome"></h2>
+            <section
+                id="painel-recusadas"
+                class="solic-panel"
+                aria-labelledby="recusadas-title"
+                hidden
+            >
 
+                <div class="solic-heading">
 
-                    <!-- RA DO ALUNO -->
+                    <span>
+                        RECUSADAS HOJE
+                    </span>
 
-                    <p id="ra-aluno"></p>
-
-
-                    <!-- =================================
-                         EXIBIÇÃO DO QR CODE
-                         ================================= -->
-
-                    <div id="qrcode"></div>
-
-
-                    <!-- =================================
-                         CONTADOR DO QR CODE
-                         ================================= -->
-
-                    <p
-                        id="qr-contador-admin"
-                        role="status"
-                    ></p>
-
-
-                    <!-- INFORMAÇÕES DO QR CODE -->
+                    <h2 id="recusadas-title">
+                        Alunos para conversar
+                    </h2>
 
                     <p>
-                        QR Code individual válido por
-                        60 segundos. O aluno deve
-                        escanear e confirmar com sua conta.
+                        Esses alunos foram orientados a aguardar.
+                        Depois de falar com eles, você pode autorizar.
                     </p>
 
-                </section>
+                </div>
+
+                <div id="lista-recusadas" class="solic-lista"></div>
 
             </section>
 
@@ -271,10 +220,10 @@
                  ================================= -->
 
             <a
-                class="registro-voltar"
-                href="configuracoes.html"
+                class="solic-voltar"
+                href="dashboard.html"
             >
-                ← Voltar às configurações
+                ← Voltar ao dashboard
             </a>
 
         </main>
@@ -283,17 +232,10 @@
 
 
     <!-- =========================================
-         BIBLIOTECA PARA GERAR QR CODE
+         JAVASCRIPT DAS SOLICITAÇÕES
          ========================================= -->
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-
-    <!-- =========================================
-         JAVASCRIPT DO REGISTRO DE ENTRADA
-         ========================================= -->
-
-    <script src="../js/registrar-entrada.js"></script>
+    <script src="../js/solicitacoes.js"></script>
 
 
     <!-- =========================================

@@ -73,8 +73,6 @@ body {
 
     /* Sem sombra externa */
     box-shadow: none;
-
-    animation: focoSuave 0.6s ease-out both;
 }
 
 
@@ -467,18 +465,16 @@ body {
 .attendance,
 .attendance-overview,
 .quick-access {
-    animation: focoSuave 0.6s ease-out both;
+    animation: focoSuave 0.3s ease-out both;
 }
 
 @keyframes focoSuave {
     from {
         opacity: 0;
-        filter: blur(8px);
     }
 
     to {
         opacity: 1;
-        filter: blur(0);
     }
 }
 
@@ -643,4 +639,16 @@ body {
   .quick-access[aria-label="Registro de presença"] > .quick-link {
     display:flex !important; width:100%; justify-content:space-between;
   }
+}
+
+/* =========================
+   FRASE DO HORÁRIO DE ATRASO (CONFIGURAÇÕES)
+   ========================= */
+
+.previa-atraso {
+    min-height: 20px;
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #7a4f00;
 }

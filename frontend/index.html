@@ -92,45 +92,41 @@
         </section>
 
 
-        <!-- QR Code -->
+        <!-- Confirmação de presença -->
         <section class="qr-card">
-
             <div class="qr-content">
-
                 <div class="qr-icon">
-                    ⌗
+                    ✓
                 </div>
-
                 <h2>
-                    QR Code
+                    Presença
                 </h2>
-
                 <p>
-                    Entre com RA e senha e aguarde a gestão liberar seu QR Code.
+                    Entre com RA e senha e confirme sua presença.
+                    A secretaria vai autorizar sua entrada.
                 </p>
-
-                <!-- Espaço reservado para o QR -->
-                <div class="qr-placeholder" id="qrcode">
-
+                <!-- Situação da presença -->
+                <div class="qr-placeholder" id="presenca-estado" role="status" aria-live="polite">
                     <span class="qr-lock">
                         🔒
                     </span>
-
                     <span>
-                        QR Code bloqueado
+                        Aguardando login
                     </span>
-
                 </div>
-                <p id="qr-contador" role="status" aria-live="off" style="font-weight:700;margin-top:12px"></p>
-
+                <button
+                    id="btn-confirmar"
+                    class="intial-button"
+                    type="button"
+                    style="display:none;margin-top:18px"
+                >
+                    Confirmar presença
+                </button>
             </div>
-
         </section>
 
     </main>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script src="config-publica.js"></script>
     <script src="js/script.js"></script>
 
 </body>

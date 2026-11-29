@@ -70,6 +70,8 @@ async function carregar() {
             "encerramento"
         ).value = d.horario_encerramento;
 
+        atualizarPrevia();
+
     }
 
     /* =====================================
@@ -234,6 +236,37 @@ document.getElementById("sair").addEventListener(
         });
 
     }
+);
+
+
+/* =========================================
+   REGRA DO ATRASO: abertura + tolerância
+   ========================================= */
+
+function atualizarPrevia() {
+
+    const previa = document.getElementById("previa-atraso");
+    const entrada = document.getElementById("entrada").value;
+    const tolerancia = Number(document.getElementById("tolerancia").value);
+
+    if (!previa) return;
+
+    if (!/^\d{2}:\d{2}$/.test(entrada) || !Number.isFinite(tolerancia)) {
+        previa.textContent = "";
+        return;
+    }
+
+    const total = Number(entrada.slice(0, 2)) * 60 + Number(entrada.slice(3, 5)) + tolerancia;
+
+    previa.textContent = total >= 24 * 60
+        ? "Atenção: o horário de atraso passa da meia-noite."
+        : "Será considerado ATRASO quem solicitar a partir das " +
+          String(Math.floor(total / 60)).padStart(2, "0") + ":" +
+          String(total % 60).padStart(2, "0") + ".";
+}
+
+["entrada", "tolerancia"].forEach(id =>
+    document.getElementById(id).addEventListener("input", atualizarPrevia)
 );
 
 

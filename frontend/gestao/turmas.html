@@ -69,6 +69,10 @@
                         Turmas
                     </a>
 
+                    <a href="solicitacoes.html">
+                        Solicitações
+                    </a>
+
                     <a href="configuracoes.html">
                         Configurações
                     </a>
@@ -143,6 +147,49 @@
                     </option>
 
                 </select>
+
+
+                <!-- BOTÕES DE CADASTRO -->
+
+                <div class="acoes-turma">
+
+                    <button
+                        type="button"
+                        id="btnNovoAluno"
+                        class="btn-principal"
+                    >
+                        + Novo aluno
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btnNovaTurma"
+                        class="btn-secundario"
+                    >
+                        + Nova turma
+                    </button>
+
+                    <!-- Só aparecem quando uma turma está selecionada -->
+
+                    <button
+                        type="button"
+                        id="btnRenomearTurma"
+                        class="btn-secundario"
+                        hidden
+                    >
+                        Renomear turma
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btnExcluirTurma"
+                        class="btn-secundario"
+                        hidden
+                    >
+                        Excluir turma
+                    </button>
+
+                </div>
 
 
                 <!-- MENSAGEM DE STATUS -->
@@ -242,6 +289,135 @@
 
 
     <!-- =========================================
+         JANELA: NOVO ALUNO
+         ========================================= -->
+
+    <dialog id="dlgAluno" class="gea-dialog" aria-labelledby="tituloDlgAluno">
+
+        <form id="formNovoAluno" autocomplete="off">
+
+            <h2 id="tituloDlgAluno">Novo aluno</h2>
+
+            <label for="novoAlunoNome">Nome completo</label>
+            <input
+                id="novoAlunoNome"
+                minlength="2"
+                maxlength="100"
+                placeholder="Ex.: Maria Oliveira"
+                required
+            >
+
+            <label for="novoAlunoRa">RA</label>
+            <input
+                id="novoAlunoRa"
+                inputmode="numeric"
+                pattern="[0-9]{4,20}"
+                maxlength="20"
+                placeholder="Somente números"
+                required
+            >
+
+            <label for="novoAlunoSenha">Senha inicial</label>
+            <input
+                id="novoAlunoSenha"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                maxlength="72"
+                placeholder="Mínimo de 8 caracteres"
+                required
+            >
+
+            <label for="novoAlunoTurma">Turma</label>
+            <select id="novoAlunoTurma" required>
+                <option value="">Selecione a turma</option>
+            </select>
+
+            <p id="msgNovoAluno" role="status" aria-live="polite"></p>
+
+            <div class="gea-dialog-acoes">
+                <button type="button" id="cancelarNovoAluno" class="btn-secundario">
+                    Cancelar
+                </button>
+                <button type="submit" id="salvarNovoAluno" class="btn-principal">
+                    Cadastrar aluno
+                </button>
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- =========================================
+         JANELA: NOVA TURMA
+         ========================================= -->
+
+    <dialog id="dlgTurma" class="gea-dialog" aria-labelledby="tituloDlgTurma">
+
+        <form id="formNovaTurma" autocomplete="off">
+
+            <h2 id="tituloDlgTurma">Nova turma</h2>
+
+            <label for="novaTurmaNome">Nome da turma</label>
+            <input
+                id="novaTurmaNome"
+                minlength="2"
+                maxlength="100"
+                placeholder="Ex.: 1º A"
+                required
+            >
+
+            <p id="msgNovaTurma" role="status" aria-live="polite"></p>
+
+            <div class="gea-dialog-acoes">
+                <button type="button" id="cancelarNovaTurma" class="btn-secundario">
+                    Cancelar
+                </button>
+                <button type="submit" id="salvarNovaTurma" class="btn-principal">
+                    Criar turma
+                </button>
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- =========================================
+         JANELA: MUDAR ALUNO DE TURMA
+         ========================================= -->
+
+    <dialog id="dlgMover" class="gea-dialog" aria-labelledby="tituloDlgMover">
+
+        <form id="formMover" autocomplete="off">
+
+            <h2 id="tituloDlgMover">Mudar de turma</h2>
+
+            <p id="nomeAlunoMover" class="gea-dialog-sub"></p>
+
+            <label for="moverTurma">Nova turma</label>
+            <select id="moverTurma">
+                <option value="">Sem turma</option>
+            </select>
+
+            <p id="msgMover" role="status" aria-live="polite"></p>
+
+            <div class="gea-dialog-acoes">
+                <button type="button" id="cancelarMover" class="btn-secundario">
+                    Cancelar
+                </button>
+                <button type="submit" id="salvarMover" class="btn-principal">
+                    Salvar
+                </button>
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- =========================================
          JAVASCRIPT DO MENU RESPONSIVO
          ========================================= -->
 
@@ -250,6 +426,7 @@
         defer
     ></script>
 
+    <script src="../js/notificacoes.js" defer></script>
 </body>
 
 </html>
