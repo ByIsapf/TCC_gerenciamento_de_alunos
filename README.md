@@ -1,184 +1,107 @@
-# 🎓 Sistema de Gerenciamento de Entrada de Alunos
+# 🎓 G.E.A. — Gerenciamento de Alunos
 
-Sistema web desenvolvido como projeto de **Trabalho de Conclusão de Curso (TCC)** do curso de **Desenvolvimento de Sistemas**.
+![Status](https://img.shields.io/badge/Status-Protótipo-blue)
+![HTML](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=node.js&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
 
-O projeto tem como objetivo auxiliar escolas no **controle de entrada, frequência e acompanhamento dos alunos**, permitindo que a gestão tenha acesso às informações de forma organizada, rápida e segura.
+## 📌 Sobre o projeto
 
----
+O G.E.A. é um sistema web desenvolvido como Trabalho de 
+Conclusão de Curso (TCC) de Desenvolvimento de Sistemas 
+da E.E. Professor Pedro Casemiro Leite, em 2026.
 
-## 📌 Sobre o Projeto
-
-O **Sistema de Gerenciamento de Entrada de Alunos** foi desenvolvido para facilitar o controle da entrada dos estudantes na escola.
-
-A proposta é substituir processos manuais por um sistema digital, permitindo registrar informações como:
-
-* Entrada dos alunos;
-* Horário de chegada;
-* Frequência e faltas;
-* Turmas e salas;
-* Justificativas de faltas;
-* Atestados médicos;
-* Histórico de entradas;
-* Informações dos alunos;
-* Notificações para a gestão;
-* Relatórios em PDF.
-
-O sistema possui diferentes áreas de acesso, principalmente a **Área do Aluno** e a **Área da Gestão**.
-
----
-
-## 🎯 Objetivo
-
-O principal objetivo do projeto é desenvolver uma solução web capaz de **organizar e automatizar o gerenciamento da entrada e frequência dos alunos**, facilitando o trabalho da equipe responsável pela gestão escolar.
-
-Além disso, o sistema busca:
-
-* Reduzir o uso de registros manuais;
-* Facilitar o acompanhamento da frequência;
-* Organizar informações dos alunos;
-* Registrar horários de entrada;
-* Facilitar o envio de justificativas;
-* Permitir o envio de atestados;
-* Auxiliar na identificação de atrasos;
-* Melhorar o acesso às informações;
-* Aumentar a organização e segurança dos dados.
-
----
+Seu objetivo é auxiliar a secretaria escolar no registro 
+e acompanhamento dos atrasos dos estudantes, digitalizando 
+e centralizando as informações.
 
 ## 🚀 Funcionalidades
 
-### 👨‍🎓 Área do Aluno
+- Autenticação de alunos por RA e senha.
+- Autenticação administrativa.
+- Solicitação e autorização de entrada.
+- Classificação automática de presenças e atrasos.
+- Cadastro de alunos e gerenciamento de turmas.
+- Dashboard com indicadores de frequência.
+- Registro manual de faltas e justificativas.
+- Histórico individual dos estudantes.
+- Configuração dos horários de entrada.
+- Interface responsiva.
 
-O aluno poderá utilizar o sistema para:
+## ⚙️ Funcionamento
 
-* Realizar seu acesso;
-* Informar seus dados;
-* Informar sua turma e sala;
-* Registrar sua entrada;
-* Justificar uma falta;
-* Enviar atestados;
+1. O aluno acessa o sistema com RA e senha.
+2. O aluno solicita sua entrada.
+3. O sistema classifica a solicitação conforme o horário.
+4. A secretaria confere a identidade do estudante.
+5. A secretaria autoriza ou recusa a entrada.
+6. Quando autorizada, a entrada é registrada no histórico.
 
----
+## 🛠️ Tecnologias utilizadas
 
-### 👨‍💼 Área da Gestão
+- **Front-end:** HTML, CSS e JavaScript.
+- **Back-end:** Node.js e Express.js.
+- **Banco de dados:** MySQL.
+- **Ferramentas:** VS Code, MySQL Workbench, Git e GitHub.
 
-A gestão terá acesso a um painel administrativo com funcionalidades como:
+## 💻 Como executar
 
-* Login de administrador;
-* Dashboard;
-* Visualização das salas;
-* Visualização das turmas;
-* Lista de alunos;
-* Perfil dos alunos;
-* Histórico de entradas;
-* Controle de faltas;
-* Controle de atrasos;
-* Recebimento de notificações;
-* Análise de justificativas;
-* Confirmação de atestados;
-* Geração de relatórios;
-* Consulta de informações por aluno ou turma.
+Clone o repositório:
 
----
-
-## ⏰ Controle de Horário
-
-O sistema poderá registrar automaticamente o horário em que o aluno realiza sua entrada.
-
-Com isso, a gestão poderá identificar:
-
-* Entrada dentro do horário;
-* Entrada após o horário definido;
-* Histórico de horários;
-* Quantidade de atrasos;
-* Frequência do aluno.
-
-Caso o aluno entre após o horário estabelecido pela escola, o sistema poderá registrar a ocorrência e gerar uma notificação para a gestão.
-
----
-
-## 📄 Atestados e Justificativas
-
-O sistema possui uma área destinada ao envio de justificativas e atestados.
-
-O aluno poderá:
-
-1. Selecionar a opção de justificar uma falta;
-2. Informar o motivo;
-3. Enviar o documento necessário;
-4. Aguardar a análise da gestão.
-
-A gestão poderá analisar a solicitação e definir seu status, por exemplo:
-
-* 🟡 Pendente;
-* 🟢 Aprovado;
-* 🔴 Recusado.
-
----
-
-## 📊 Dashboard
-
-A gestão terá acesso a um painel para visualizar informações importantes do sistema.
-
-Exemplos de informações:
-
-* Total de alunos;
-* Total de turmas;
-* Alunos presentes;
-* Alunos ausentes;
-* Alunos atrasados;
-* Justificativas pendentes;
-* Atestados aguardando análise;
-* Registros recentes de entrada.
-
----
-
-## 🏫 Organização das Turmas
-
-O sistema permite organizar os alunos de acordo com suas respectivas turmas e salas.
-
-Exemplo:
-
-```text
-1º Desenvolvimento de Sistemas
-│
-├── Sala 01
-│   ├── Aluno 01
-│   ├── Aluno 02
-│   └── Aluno 03
-│
-└── Sala 02
-    ├── Aluno 04
-    ├── Aluno 05
-    └── Aluno 06
+```bash
+git clone https://github.com/ByIsapf/TCC_gerenciamento_de_alunos.git
 ```
 
-Essa organização facilita a localização dos alunos e o acompanhamento das informações de cada turma.
+Instale as dependências:
+
+```bash
+cd TCC_gerenciamento_de_alunos/backend
+npm install
+```
+
+Configure o banco de dados MySQL e o arquivo `.env`.
+
+Inicie o servidor:
+
+```bash
+npm start
+```
+
+Acesse: http://localhost:3000
+
+## 🔮 Melhorias futuras
+
+- Integração com QR Code.
+- Implementação de HTTPS.
+- Relatórios em PDF.
+- Envio de atestados médicos.
+- Integração com o calendário escolar.
+- Notificações aos responsáveis.
+
+## 👥 Desenvolvedores
+
+- Erick Cavalcante dos Santos
+- Isabella Pereira Florêncio
+- Pedro Henrique Guerra Cardoso
+- Geovanne Aparecido Guilherme
+
+## 👨‍🏫 Orientadores
+
+- Prof. Esp. Camilo Corrêa
+- Prof. Samuel Filardi
+- Prof. Esp. Thiago Emidio da Silva
+
+## 🏫 Instituição
+
+E.E. Professor Pedro Casemiro Leite  
+Curso Técnico em Desenvolvimento de Sistemas  
+Cotia — SP, 2026.
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+Projeto acadêmico desenvolvido para fins educacionais.
+Testado em ambiente local, ainda sem implantação oficial.
 
-### Front-End
-
-* **HTML5** — Estrutura das páginas;
-* **CSS3** — Estilização e layout;
-* **JavaScript** — Interatividade e funcionalidades do sistema.
-
-### Back-End
-
-* **Node.js** — Ambiente utilizado para executar o servidor;
-* **Express.js** — Framework para criação da API e rotas.
-
-### Banco de Dados
-
-* **MySQL** — Armazenamento dos dados do sistema;
-* **MySQL Workbench** — Administração e gerenciamento do banco de dados.
-
-### Ferramentas
-
-* **Visual Studio Code** — Desenvolvimento do código;
-* **Git** — Controle de versões;
-* **GitHub** — Armazenamento e colaboração do projeto.
-
----
+**G.E.A. — Gerenciamento de Alunos | 2026**
